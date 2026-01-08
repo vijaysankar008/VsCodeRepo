@@ -1,9 +1,18 @@
 import {useActionState} from "react";
+import {useFormStatus} from "react-dom"
 
+function SubmitButton(){
+    console.log("called");
+    const{pending}=useFormStatus();
+    console.log(pending);
+    return <button>{pending ? "InProgress":"Submit"}</button>
+}
+ 
 export default function UseActionState(){
 
+    
     async function submitForm(previousState, formdata) {
-        await new Promise((res)=>setTimeout(res,5000));
+        await new Promise((res)=>setTimeout(res,3000));
         if(formdata.get("username")=="vijay" && formdata.get("password")=="12345")
             return "Login Success"
         else
@@ -22,7 +31,7 @@ export default function UseActionState(){
                 <label htmlFor="">Password 
                     <input type="password" name="password" />
                 </label>
-                <button type="submit">Submit</button>
+                <SubmitButton/>
             </div>
             <p>{isPending ? "Loading...":state}</p>
         </form>
